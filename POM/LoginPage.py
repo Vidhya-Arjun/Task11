@@ -11,18 +11,43 @@ class LoginPage:
 
     def __init__(self, driver):
         self.driver = driver
-    def loginbtnclick(self):
-        self.driver.find_element(By.XPATH,self.firstpage_loginbtn).click()
+
+    def EntryPagelogin(self):
+        return self.driver.find_element(By.XPATH,self.firstpage_loginbtn)
+
     def getCurrentUrl(self):
         return self.driver.current_url
-    def getUsername(self,username):
-        self.driver.find_element(By.ID,self.UsernameInput).send_keys(username)
-    def getPassword(self,password):
-        self.driver.find_element(By.ID,self.PasswordInput).send_keys(password)
+
+    def getUsername(self):
+       return self.driver.find_element(By.ID,self.UsernameInput)
+
+    def getPassword(self):
+        return self.driver.find_element(By.ID,self.PasswordInput)
+
+    def getUsernamefield(self):
+       element = self.getUsername()
+       return element.is_displayed() and element.is_enabled()
+
+    def getPasswordfield(self):
+        element = self.getPassword()
+        return element.is_displayed() and element.is_enabled()
+
+    def pass_username(self,username):
+        element = self.getUsername()
+        return element.send_keys(username)
+
+
+    def pass_password(self,password):
+        element = self.getPassword()
+        return element.send_keys(password)
+
+
     def getLoginBtn(self):
-        self.driver.find_element(By.XPATH,self.login_btn).click()
-    # def messageforloginissue(self):
-    #     return self.driver.find_element(BY.XPATH,"(//div[@class='invalid-feedback'])[2]").text
+            return self.driver.find_element(By.XPATH,self.login_btn)
+
+    def messageforloginissue(self):
+        return self.driver.find_element(By.XPATH,("//div[@id='passwordGroup']//div[@class='invalid-feedback']")).text
+
 
 
 
